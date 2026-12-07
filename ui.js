@@ -14,22 +14,23 @@ globalThis.SeitonUI = {
     };
     const DWELL_MS = cssNum('--seiton-hint-dwell-ms', 600);
     const HIDE_MS = cssNum('--seiton-hint-hide-ms', 700);
-    let armed = false;
+    let hoverEntry = null;   // 今カーソル（または焦点）がある項目
     let dwellTimer = null;
-    let hideTimer = null;
     const reveal = () => statusEl.classList.add('shown');
     function hideStatus() {
-      armed = false;
       clearTimeout(dwellTimer);
       statusSeq++;
       statusEl.classList.remove('shown');
       setStatus('');
     }
+    // 今の項目に留まっているあいだだけ出す。ほかの項目に移ったら引っ込め、また留まったら出す
     function hintFor(entry) {
-      clearTimeout(hideTimer);
-      if (armed) { showHint(entry); return; }
-      clearTimeout(dwellTimer);
-      dwellTimer = setTimeout(() => { armed = true; reveal(); showHint(entry); }, DWELL_MS);
+      if (entry === hoverEntry) return;
+      hoverEntry = entry;
+      hideStatus();
+      dwellTimer = setTimeout(() => {
+        if (hoverEntry === entry) { reveal(); showHint(entry); }
+      }, DWELL_MS);
     }
 
     async function showHint(entry) {
@@ -132,11 +133,6 @@ globalThis.SeitonUI = {
     host.addEventListener('mousemove', (e) => {
       prevPos = lastPos;
       lastPos = { x: e.clientX, y: e.clientY };
-      if (!armed) {
-        const it = e.target.closest && e.target.closest('.item');
-        clearTimeout(dwellTimer);
-        if (it) hintFor(it._entry);
-      }
     });
 
     menuEl.addEventListener('mouseover', (e) => {
@@ -169,8 +165,9 @@ globalThis.SeitonUI = {
     menuEl.addEventListener('mouseleave', () => {
       clearTimeout(openTimer);
       clearTimeout(closeTimer);
-      clearTimeout(dwellTimer);
-      closeTimer = setTimeout(() => { closeSub(); hideStatus(); }, HIDE_MS);
+      hoverEntry = null;
+      hideStatus();
+      closeTimer = setTimeout(closeSub, HIDE_MS);
     });
 
     const levelButtons = (container) => [...container.querySelectorAll(':scope > .item > .r')];
