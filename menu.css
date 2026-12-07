@@ -7,7 +7,6 @@
 :root, :host {
   color-scheme: light dark;
   --line: color-mix(in srgb, CanvasText 35%, Canvas);
-  --shadow: color-mix(in srgb, CanvasText 38%, transparent);
   --dim: color-mix(in srgb, CanvasText 60%, Canvas);
 }
 
@@ -25,11 +24,6 @@
 .m {
   background: Canvas;
   border: 1px solid var(--line);
-  box-shadow:
-    4px 4px 0 0 var(--shadow),
-    -1px -1px 0 0 var(--shadow),
-    4px -1px 0 0 var(--shadow),
-    -1px 4px 0 0 var(--shadow);
   padding: 2px 0;
   width: 300px;
   margin: 0;
