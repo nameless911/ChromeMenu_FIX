@@ -7,6 +7,31 @@ globalThis.SeitonUI = {
     const setStatus = (t) => { statusEl.textContent = t; };
     let statusSeq = 0;
 
+    // 迷っているときだけ、説明を出す（待ち時間は tokens の menu_hint が CSS の変数で届く）
+    const cssNum = (name, fallback) => {
+      const v = parseInt(getComputedStyle(statusEl).getPropertyValue(name), 10);
+      return Number.isFinite(v) ? v : fallback;
+    };
+    const DWELL_MS = cssNum('--seiton-hint-dwell-ms', 600);
+    const HIDE_MS = cssNum('--seiton-hint-hide-ms', 700);
+    let armed = false;
+    let dwellTimer = null;
+    let hideTimer = null;
+    const reveal = () => statusEl.classList.add('shown');
+    function hideStatus() {
+      armed = false;
+      clearTimeout(dwellTimer);
+      statusSeq++;
+      statusEl.classList.remove('shown');
+      setStatus('');
+    }
+    function hintFor(entry) {
+      clearTimeout(hideTimer);
+      if (armed) { showHint(entry); return; }
+      clearTimeout(dwellTimer);
+      dwellTimer = setTimeout(() => { armed = true; reveal(); showHint(entry); }, DWELL_MS);
+    }
+
     async function showHint(entry) {
       const seq = ++statusSeq;
       let text = entry.hint;
@@ -15,17 +40,17 @@ globalThis.SeitonUI = {
       }
       if (seq === statusSeq) setStatus(text);
     }
-    function resetHint() { statusSeq++; setStatus(opts.defaultHint); }
 
     async function invoke(entry) {
       if (entry.confirm && !confirm(entry.confirm)) return;
       try {
         const res = await opts.run(entry);
         if (res === false) return;
-        if (res && res.status) { statusSeq++; setStatus(res.status); }
+        if (res && res.status) { statusSeq++; reveal(); setStatus(res.status); }
         if (!entry.keep) opts.close();
       } catch (e) {
         statusSeq++;
+        reveal();
         setStatus('できませんでした：' + (e && e.message ? e.message : e));
       }
     }
@@ -62,13 +87,13 @@ globalThis.SeitonUI = {
         } else {
           btn.addEventListener('click', () => invoke(entry));
         }
-        btn.addEventListener('focus', () => showHint(entry));
+        btn.addEventListener('focus', () => hintFor(entry));
         container.appendChild(item);
       }
     }
 
     build(opts.menu, menuEl, 0);
-    resetHint();
+    hideStatus();
 
     let openItem = null;
     let openTimer = null;
@@ -107,6 +132,11 @@ globalThis.SeitonUI = {
     host.addEventListener('mousemove', (e) => {
       prevPos = lastPos;
       lastPos = { x: e.clientX, y: e.clientY };
+      if (!armed) {
+        const it = e.target.closest && e.target.closest('.item');
+        clearTimeout(dwellTimer);
+        if (it) hintFor(it._entry);
+      }
     });
 
     menuEl.addEventListener('mouseover', (e) => {
@@ -114,14 +144,14 @@ globalThis.SeitonUI = {
       const sub = target.closest && target.closest('.sub');
       if (sub) {
         const inner = target.closest('.item');
-        if (inner) showHint(inner._entry);
+        if (inner) hintFor(inner._entry);
         return;
       }
       const item = target.closest && target.closest('.item');
       if (!item || item.parentElement !== menuEl) return;
       clearTimeout(closeTimer);
       clearTimeout(openTimer);
-      showHint(item._entry);
+      hintFor(item._entry);
       const hasSub = !!item._entry.sub;
       const switchNow = () => {
         if (!item.matches(':hover')) return;
@@ -139,7 +169,8 @@ globalThis.SeitonUI = {
     menuEl.addEventListener('mouseleave', () => {
       clearTimeout(openTimer);
       clearTimeout(closeTimer);
-      closeTimer = setTimeout(() => { closeSub(); resetHint(); }, 700);
+      clearTimeout(dwellTimer);
+      closeTimer = setTimeout(() => { closeSub(); hideStatus(); }, HIDE_MS);
     });
 
     const levelButtons = (container) => [...container.querySelectorAll(':scope > .item > .r')];
@@ -181,6 +212,10 @@ globalThis.SeitonUI = {
       }
     });
 
-    return { setStatus, focusFirst: () => menuEl.querySelector('.r').focus() };
+    return {
+      setStatus,
+      // 開いた直後は、メニュー全体に焦点を置く（どの項目も光らせない）。矢印キーで、最初の項目に入る
+      focusFirst: () => { menuEl.tabIndex = -1; menuEl.style.outline = 'none'; menuEl.focus(); },
+    };
   },
 };

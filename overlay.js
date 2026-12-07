@@ -46,7 +46,6 @@
     document.documentElement.appendChild(host);
     const ui = globalThis.SeitonUI.mount(shadow, shadow.querySelector('.root'), {
       menu: globalThis.seitonMenuData(mode),
-      defaultHint: globalThis.SEITON_DEFAULT_HINT,
       close,
       dynHint: async (dyn, base) => (await send({ type: 'zoomHint', base })).text,
       run: async (entry) => {

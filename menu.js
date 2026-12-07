@@ -1,7 +1,5 @@
 'use strict';
 
-globalThis.SEITON_DEFAULT_HINT = '項目に合わせると、ここに説明が出ます。▸ は奥に続く印です。';
-
 globalThis.seitonMenuData = function (mode) {
   const toggle = mode === 'overlay'
     ? { id: 'toggleMode', label: 'ポップアップ方式に戻す', keep: true, hint: 'ポップアップ方式に戻します（次回から）' }

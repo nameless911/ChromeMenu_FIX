@@ -1,6 +1,17 @@
 html, body { margin: 0; }
 
+/* ポップアップは、Chrome の窓の中なので、周りの枠は付けない（本人の希望 2026-12-07）。
+   メニューと説明は、同じ面の上に線 1 本で続ける。 */
 body {
-  width: 311px;
-  background: var(--seiton-bg);
+  width: 300px;
+  background: var(--seiton-menu);
+}
+
+#menu.seiton-menu { border: 0; }
+
+.status {
+  margin-top: 0;
+  border: 0;
+  border-top: 1px solid var(--seiton-line);
+  background: var(--seiton-menu);
 }

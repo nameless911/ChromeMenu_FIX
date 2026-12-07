@@ -12,8 +12,8 @@
 .root {
   /* 日本語を Yu Gothic UI で描く（UD 系に化けるのを避ける） */
   --seiton-font: "Segoe UI", "Seiton JP", "Yu Gothic UI", "Meiryo UI", sans-serif;
-  width: 311px;
-  padding: 3px 8px 8px 3px;
+  width: 300px;
+  padding: 0;
   color: var(--seiton-fg);
   font: var(--seiton-menu-size) / 1.4 var(--seiton-font);
   user-select: none;
@@ -61,10 +61,26 @@ button.seiton-item {
 .item.on > .sub { display: block; }
 
 .status {
-  margin-top: 14px;
+  display: none;
+  margin-top: 6px;
   width: 100%;
-  height: 54px;
+  height: 48px;
   padding: 3px 12px;
   border: 1px solid var(--seiton-line);
   overflow: hidden;
+}
+
+/* 迷っているときだけ、下にぴょっと出る。OS のアニメーション効果がオフなら、動かさずに出す */
+.status.shown {
+  display: block;
+  animation: seiton-pop 90ms ease-out;
+}
+
+@keyframes seiton-pop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status.shown { animation: none; }
 }
