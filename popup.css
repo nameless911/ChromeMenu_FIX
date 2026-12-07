@@ -35,7 +35,7 @@ body {
     -1px 4px 0 0 var(--shadow);
   padding: 2px 0;
   width: 300px;
-  margin-left: auto;
+  margin-left: 0;
 }
 
 #menu { position: relative; }
@@ -79,11 +79,10 @@ body {
 .sub {
   display: none;
   position: absolute;
-  right: 100%;
+  left: 100%;
   top: -1px;
   bottom: -1px;
-  width: 280px;
-  margin-left: 0;
+  width: 230px;
   z-index: 2;
 }
 
@@ -100,4 +99,4 @@ body {
   overflow: hidden;
 }
 
-body.wide { width: 600px; }
+body.wide { width: 545px; }

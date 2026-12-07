@@ -1,7 +1,7 @@
 'use strict';
 
 const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
-const DEFAULT_HINT = 'Chrome のメニューです。項目に合わせると、ここに説明が出ます。◂ は左に奥が続く印です。';
+const DEFAULT_HINT = 'Chrome のメニューです。項目に合わせると、ここに説明が出ます。▸ は奥に続く印です。';
 
 const statusEl = document.getElementById('status');
 const menuEl = document.getElementById('menu');
@@ -74,16 +74,16 @@ const MENU = [
     label: 'ブックマーク', hint: 'ページを登録する、登録したものを開く',
     sub: [
       { label: 'このページを登録', key: 'Ctrl+D', hint: '今のページをブックマークに登録します', run: bookmarkPage },
-      { label: 'ブックマークを開く', key: 'Ctrl+Shift+O', hint: 'ブックマークの一覧を新しいタブで開きます', run: () => open('chrome://bookmarks') },
+      { label: '一覧を開く', key: 'Ctrl+Shift+O', hint: 'ブックマークの一覧を新しいタブで開きます', run: () => open('chrome://bookmarks') },
     ],
   },
   {
     label: '履歴', hint: '見たページを開き直す、履歴を消す',
     sub: [
-      { label: '履歴を開く', key: 'Ctrl+H', hint: '見たページの一覧を新しいタブで開きます', run: () => open('chrome://history') },
-      { label: '閉じたタブを開き直す', key: 'Ctrl+Shift+T', hint: '最後に閉じたタブやウィンドウを元に戻します', run: () => chrome.sessions.restore() },
+      { label: '一覧を開く', key: 'Ctrl+H', hint: '見たページの一覧を新しいタブで開きます', run: () => open('chrome://history') },
+      { label: '閉じたタブを戻す', key: 'Ctrl+Shift+T', hint: '最後に閉じたタブやウィンドウを元に戻します', run: () => chrome.sessions.restore() },
       '-',
-      { label: '履歴を消す', key: 'Ctrl+Shift+Del', hint: '閲覧履歴やキャッシュを消す画面を開きます', run: () => open('chrome://settings/clearBrowserData') },
+      { label: '消す', key: 'Ctrl+Shift+Del', hint: '閲覧履歴やキャッシュを消す画面を開きます', run: () => open('chrome://settings/clearBrowserData') },
     ],
   },
   { label: 'ダウンロード', key: 'Ctrl+J', hint: 'ダウンロードした一覧を新しいタブで開きます', run: () => open('chrome://downloads') },
@@ -158,7 +158,7 @@ function build(entries, container, depth) {
     const name = document.createElement('span');
     name.textContent = entry.label;
     const tail = document.createElement('span');
-    if (entry.sub) { tail.className = 'a'; tail.textContent = '◂'; }
+    if (entry.sub) { tail.className = 'a'; tail.textContent = '▸'; }
     else { tail.className = 'k'; tail.textContent = entry.key || ''; }
     btn.append(name, tail);
     item.appendChild(btn);
@@ -210,7 +210,7 @@ function inTriangle(p, a, b, c) {
 function headingForSub() {
   if (!openItem || !prevPos || !lastPos) return false;
   const r = openItem.querySelector(':scope > .sub').getBoundingClientRect();
-  return inTriangle(lastPos, prevPos, { x: r.right, y: r.top }, { x: r.right, y: r.bottom });
+  return inTriangle(lastPos, prevPos, { x: r.left, y: r.top }, { x: r.left, y: r.bottom });
 }
 
 document.addEventListener('mousemove', (e) => {
@@ -269,13 +269,13 @@ document.addEventListener('keydown', (e) => {
     const item = next.parentElement;
     if (container === menuEl) closeSub();
     if (item._entry.sub && container === menuEl) { /* 開くのは → か Enter */ }
-  } else if (e.key === 'ArrowLeft' || (e.key === 'Enter' && cur && cur._entry.sub)) {
+  } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && cur && cur._entry.sub)) {
     if (cur && cur._entry.sub) {
       e.preventDefault();
       openSub(cur);
       cur.querySelector(':scope > .sub .r').focus();
     }
-  } else if (e.key === 'ArrowRight') {
+  } else if (e.key === 'ArrowLeft') {
     if (cur && cur._depth === 1) {
       e.preventDefault();
       const parent = cur.parentElement.parentElement;
