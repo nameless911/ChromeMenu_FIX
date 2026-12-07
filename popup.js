@@ -81,7 +81,7 @@ const MENU = [
     label: '履歴', hint: '見たページを開き直す、履歴を消す',
     sub: [
       { label: '一覧を開く', key: 'Ctrl+H', hint: '見たページの一覧を新しいタブで開きます', run: () => open('chrome://history') },
-      { label: '閉じたタブを戻す', key: 'Ctrl+Shift+T', hint: '最後に閉じたタブやウィンドウを元に戻します', run: () => chrome.sessions.restore() },
+      { label: 'タブを戻す', key: 'Ctrl+Shift+T', hint: '最後に閉じたタブやウィンドウを元に戻します', run: () => chrome.sessions.restore() },
       '-',
       { label: '消す', key: 'Ctrl+Shift+Del', hint: '閲覧履歴やキャッシュを消す画面を開きます', run: () => open('chrome://settings/clearBrowserData') },
     ],
@@ -187,18 +187,20 @@ let closeTimer = null;
 let prevPos = null;
 let lastPos = null;
 
-function closeSub(keepWide) {
+function closeSub() {
   if (openItem) openItem.classList.remove('on');
-  if (!keepWide) document.body.classList.remove('wide');
   openItem = null;
 }
 
 function openSub(item) {
   if (openItem === item) return;
-  closeSub(true);
-  document.body.classList.add('wide');
+  closeSub();
   item.classList.add('on');
   openItem = item;
+  const sub = item.querySelector(':scope > .sub');
+  sub.style.top = '';
+  const over = sub.getBoundingClientRect().bottom - menuEl.getBoundingClientRect().bottom;
+  if (over > 0) sub.style.top = (-3 - over - 1) + 'px';
 }
 
 function inTriangle(p, a, b, c) {
