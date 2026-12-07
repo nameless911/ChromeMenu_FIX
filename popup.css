@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light dark;
+  --line: color-mix(in srgb, CanvasText 35%, Canvas);
+  --shadow: color-mix(in srgb, CanvasText 38%, transparent);
+  --dim: color-mix(in srgb, CanvasText 60%, Canvas);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  width: 490px;
+  padding: 3px 8px 8px 3px;
+  background: Canvas;
+  color: CanvasText;
+  font: 12px/1.4 "Segoe UI", "Yu Gothic UI", sans-serif;
+  user-select: none;
+  cursor: default;
+}
+
+.m {
+  background: Canvas;
+  border: 1px solid var(--line);
+  box-shadow:
+    4px 4px 0 0 var(--shadow),
+    -1px -1px 0 0 var(--shadow),
+    4px -1px 0 0 var(--shadow),
+    -1px 4px 0 0 var(--shadow);
+  padding: 2px 0;
+  width: 250px;
+}
+
+.item { position: relative; }
+
+.r {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 2px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.r .k { color: var(--dim); font-size: 11px; white-space: nowrap; }
+.r .a { color: var(--dim); }
+
+.item.on > .r,
+.r:hover,
+.r:focus-visible {
+  background: AccentColor;
+  color: AccentColorText;
+  outline: none;
+}
+
+.item.on > .r .k, .item.on > .r .a,
+.r:hover .k, .r:hover .a,
+.r:focus-visible .k, .r:focus-visible .a { color: inherit; }
+
+.sp { height: 1px; background: var(--line); margin: 3px 0; }
+
+.sub {
+  display: none;
+  position: absolute;
+  left: 100%;
+  top: -3px;
+  width: 220px;
+  z-index: 2;
+}
+
+.item.on > .sub { display: block; }
+
+#status {
+  margin-top: 14px;
+  width: 478px;
+  height: 44px;
+  padding: 3px 12px;
+  border: 1px solid var(--line);
+  background: Canvas;
+  color: CanvasText;
+  overflow: hidden;
+}

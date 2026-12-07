@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Seiton メニュー",
+  "version": "0.1.0",
+  "description": "Seiton UI の決まりに沿った、四角いプルダウンメニュー。",
+  "action": {
+    "default_title": "メニュー（Alt+M）",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["tabs", "activeTab", "scripting", "bookmarks", "sessions"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+M" },
+      "description": "メニューを開く"
+    }
+  }
+}
