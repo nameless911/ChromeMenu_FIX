@@ -187,21 +187,18 @@ let closeTimer = null;
 let prevPos = null;
 let lastPos = null;
 
-function closeSub() {
+function closeSub(keepWide) {
   if (openItem) openItem.classList.remove('on');
+  if (!keepWide) document.body.classList.remove('wide');
   openItem = null;
 }
 
 function openSub(item) {
   if (openItem === item) return;
-  closeSub();
+  closeSub(true);
+  document.body.classList.add('wide');
   item.classList.add('on');
   openItem = item;
-  const sub = item.querySelector(':scope > .sub');
-  sub.style.top = '';
-  const menuBottom = menuEl.getBoundingClientRect().bottom;
-  const over = sub.getBoundingClientRect().bottom - menuBottom;
-  if (over > 0) sub.style.top = (-3 - over) + 'px';
 }
 
 function inTriangle(p, a, b, c) {
