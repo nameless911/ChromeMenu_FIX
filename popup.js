@@ -1,7 +1,7 @@
 'use strict';
 
 const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
-const DEFAULT_HINT = 'Chrome のメニューです。項目に合わせると、ここに説明が出ます。▸ は奥に続く印です。';
+const DEFAULT_HINT = 'Chrome のメニューです。項目に合わせると、ここに説明が出ます。◂ は左に奥が続く印です。';
 
 const statusEl = document.getElementById('status');
 const menuEl = document.getElementById('menu');
@@ -158,7 +158,7 @@ function build(entries, container, depth) {
     const name = document.createElement('span');
     name.textContent = entry.label;
     const tail = document.createElement('span');
-    if (entry.sub) { tail.className = 'a'; tail.textContent = '▸'; }
+    if (entry.sub) { tail.className = 'a'; tail.textContent = '◂'; }
     else { tail.className = 'k'; tail.textContent = entry.key || ''; }
     btn.append(name, tail);
     item.appendChild(btn);
@@ -213,7 +213,7 @@ function inTriangle(p, a, b, c) {
 function headingForSub() {
   if (!openItem || !prevPos || !lastPos) return false;
   const r = openItem.querySelector(':scope > .sub').getBoundingClientRect();
-  return inTriangle(lastPos, prevPos, { x: r.left, y: r.top }, { x: r.left, y: r.bottom });
+  return inTriangle(lastPos, prevPos, { x: r.right, y: r.top }, { x: r.right, y: r.bottom });
 }
 
 document.addEventListener('mousemove', (e) => {
@@ -272,13 +272,13 @@ document.addEventListener('keydown', (e) => {
     const item = next.parentElement;
     if (container === menuEl) closeSub();
     if (item._entry.sub && container === menuEl) { /* 開くのは → か Enter */ }
-  } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && cur && cur._entry.sub)) {
+  } else if (e.key === 'ArrowLeft' || (e.key === 'Enter' && cur && cur._entry.sub)) {
     if (cur && cur._entry.sub) {
       e.preventDefault();
       openSub(cur);
       cur.querySelector(':scope > .sub .r').focus();
     }
-  } else if (e.key === 'ArrowLeft') {
+  } else if (e.key === 'ArrowRight') {
     if (cur && cur._depth === 1) {
       e.preventDefault();
       const parent = cur.parentElement.parentElement;

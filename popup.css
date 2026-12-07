@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Seiton JP";
+  src: local("Yu Gothic UI"), local("Yu Gothic UI Regular"), local("YuGothicUI-Regular");
+  unicode-range: U+3000-30FF, U+3400-9FFF, U+FF00-FFEF;
+}
+
 :root {
   color-scheme: light dark;
   --line: color-mix(in srgb, CanvasText 35%, Canvas);
@@ -10,11 +16,11 @@
 html, body { margin: 0; }
 
 body {
-  width: 490px;
+  width: 600px;
   padding: 3px 8px 8px 3px;
   background: Canvas;
   color: CanvasText;
-  font: 12px/1.4 "Segoe UI", "Yu Gothic UI", sans-serif;
+  font: 14px/1.4 "Segoe UI", "Seiton JP", "Yu Gothic UI", "Meiryo UI", sans-serif;
   user-select: none;
   cursor: default;
 }
@@ -28,7 +34,8 @@ body {
     4px -1px 0 0 var(--shadow),
     -1px 4px 0 0 var(--shadow);
   padding: 2px 0;
-  width: 250px;
+  width: 300px;
+  margin-left: auto;
 }
 
 .item { position: relative; }
@@ -50,7 +57,7 @@ body {
   cursor: default;
 }
 
-.r .k { color: var(--dim); font-size: 11px; white-space: nowrap; }
+.r .k { color: var(--dim); font-size: 12px; white-space: nowrap; }
 .r .a { color: var(--dim); }
 
 .item.on > .r,
@@ -70,9 +77,10 @@ body {
 .sub {
   display: none;
   position: absolute;
-  left: 100%;
+  right: 100%;
   top: -3px;
-  width: 220px;
+  width: 280px;
+  margin-left: 0;
   z-index: 2;
 }
 
@@ -80,8 +88,8 @@ body {
 
 #status {
   margin-top: 14px;
-  width: 478px;
-  height: 44px;
+  width: 588px;
+  height: 54px;
   padding: 3px 12px;
   border: 1px solid var(--line);
   background: Canvas;
