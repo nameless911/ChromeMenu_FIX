@@ -1,0 +1,63 @@
+/* 自動生成：tokens/seiton.tokens.json から tools/gen_tokens.py が作った。直接は直さない。（プロファイル：browser-extension） */
+:root, :host {
+  --seiton-font: "Segoe UI", "Yu Gothic UI", sans-serif;
+  --seiton-menu-size: 14.0px;
+  --seiton-body-size: 14.67px;
+  --seiton-bar: #f3f4f6;
+  --seiton-menu: #ffffff;
+  --seiton-fg: #222222;
+  --seiton-line: #c8cfd6;
+  --seiton-sub: #666c75;
+  --seiton-bg: #eef1f4;
+  --seiton-disabled: #888888;
+}
+@media (prefers-color-scheme: dark) {
+  :root, :host {
+  --seiton-bar: #202124;
+  --seiton-menu: #2b2d31;
+  --seiton-fg: #e8e8e8;
+  --seiton-line: #4a4e55;
+  --seiton-sub: #8a8f98;
+  --seiton-bg: #16181d;
+  }
+}
+
+.seiton-menu {
+  background: var(--seiton-menu);
+  color: var(--seiton-fg);
+  border: 1px solid var(--seiton-line);
+  border-radius: 0px;
+  padding: 3px 1px;
+  font: var(--seiton-menu-size) / 1.4 var(--seiton-font);
+}
+
+.seiton-bar-item { padding: 1px 10px; border-radius: 0; }
+
+.seiton-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 10px 2px 10px;   /* 矢印は流れの中に置くので、右は左と同じ（Qt の右 28px は矢印の場所） */
+  border-radius: 0;
+}
+
+.seiton-item:hover,
+.seiton-item:focus-visible,
+.seiton-item[aria-selected="true"] {
+  background: AccentColor;
+  color: AccentColorText;
+  outline: none;
+}
+
+.seiton-item[aria-disabled="true"] { color: var(--seiton-disabled); }
+
+.seiton-sep {
+  height: 1px;
+  background: var(--seiton-line);
+  margin: 3px 6px;
+}
+
+.seiton-status {
+  background: var(--seiton-bar);
+  color: var(--seiton-sub);
+  font: var(--seiton-menu-size) / 1.4 var(--seiton-font);
+}

@@ -25,7 +25,7 @@
     host.id = ID;
     host.style.cssText = 'all:initial;position:fixed;top:8px;right:16px;z-index:2147483647;';
     const shadow = host.attachShadow({ mode: 'closed' });
-    shadow.innerHTML = '<style></style><div class="root"><div id="menu" class="m" role="menu"></div><div class="status" role="status"></div></div>';
+    shadow.innerHTML = '<style></style><div class="root"><div id="menu" class="m seiton-menu" role="menu"></div><div class="status seiton-status" role="status"></div></div>';
     shadow.querySelector('style').textContent = reply.text;
 
     const onOutside = (e) => { if (!host.contains(e.target)) close(); };

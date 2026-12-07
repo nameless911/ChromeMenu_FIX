@@ -34,14 +34,14 @@ globalThis.SeitonUI = {
       for (const entry of entries) {
         if (entry === '-') {
           const sp = document.createElement('div');
-          sp.className = 'sp';
+          sp.className = 'seiton-sep sp';
           container.appendChild(sp);
           continue;
         }
         const item = document.createElement('div');
         item.className = 'item';
         const btn = document.createElement('button');
-        btn.className = 'r';
+        btn.className = 'seiton-item r';
         btn.type = 'button';
         btn.setAttribute('role', 'menuitem');
         const name = document.createElement('span');
@@ -55,7 +55,7 @@ globalThis.SeitonUI = {
         item._depth = depth;
         if (entry.sub) {
           const sub = document.createElement('div');
-          sub.className = 'm sub';
+          sub.className = 'm sub seiton-menu';
           sub.setAttribute('role', 'menu');
           build(entry.sub, sub, depth + 1);
           item.appendChild(sub);
@@ -89,7 +89,7 @@ globalThis.SeitonUI = {
       const sub = item.querySelector(':scope > .sub');
       sub.style.top = '';
       const over = sub.getBoundingClientRect().bottom - menuEl.getBoundingClientRect().bottom;
-      if (over > 0) sub.style.top = (-3 - over - 1) + 'px';
+      if (over > 0) sub.style.top = (-4 - over - 1) + 'px';
     }
 
     function inTriangle(p, a, b, c) {

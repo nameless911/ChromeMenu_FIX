@@ -2,5 +2,5 @@ html, body { margin: 0; }
 
 body {
   width: 311px;
-  background: Canvas;
+  background: var(--seiton-bg);
 }

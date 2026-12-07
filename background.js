@@ -40,8 +40,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       } else if (msg.type === 'zoomHint') {
         sendResponse({ text: await ACTIONS.hintZoom(msg.base) });
       } else if (msg.type === 'css') {
-        const res = await fetch(chrome.runtime.getURL('menu.css'));
-        sendResponse({ text: await res.text() });
+        const parts = await Promise.all(['seiton-menu.css', 'menu.css'].map(async (f) => (await fetch(chrome.runtime.getURL(f))).text()));
+        sendResponse({ text: parts.join('\n') });
       } else {
         sendResponse({ error: '不明な要求です' });
       }
